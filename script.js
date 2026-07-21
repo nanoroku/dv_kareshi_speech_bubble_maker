@@ -198,7 +198,7 @@ function downloadPng() {
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = "speech-bubble.png";
+      link.download = "dv_kareshi.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
