@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>フキダシ画像メーカー</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="control-panel" aria-labelledby="app-title">
+      <div class="heading-group">
+        <p class="eyebrow">DV KARESHI SPEECH BUBBLE MAKER</p>
+        <h1 id="app-title">DV彼氏セリフメーカー</h1>
+        <p class="lead">文字を入力して、位置や書体を調整し、PNG画像として保存できます。</p>
+      </div>
+
+      <div class="form-group full-width">
+        <label for="textInput">テキスト</label>
+        <textarea id="textInput" rows="5" placeholder="ここにセリフを入力してください">顔面殴りてえよ
+オレも  </textarea>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="writingMode">文字方向</label>
+          <select id="writingMode">
+            <option value="vertical">縦書き</option>
+            <option value="horizontal">横書き</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="fontFamily">フォント種類</label>
+          <select id="fontFamily">
+            <option value="sans-serif">ゴシック体</option>
+            <option value="serif">明朝体</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="fontSize">フォントサイズ <output id="fontSizeValue">90</output>px</label>
+          <input id="fontSize" type="range" min="16" max="100" value="90" />
+        </div>
+
+        <div class="form-group">
+          <label for="fontColor">フォント色</label>
+          <div class="color-row">
+            <input id="fontColor" type="color" value="#20242c" />
+            <input id="fontColorText" type="text" value="#20242c" maxlength="7" aria-label="フォント色のカラーコード" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="positionX">X座標 <output id="positionXValue">370</output></label>
+          <input id="positionX" type="range" min="200" max="580" value="370" />
+        </div>
+
+        <div class="form-group">
+          <label for="positionY">Y座標 <output id="positionYValue">710</output></label>
+          <input id="positionY" type="range" min="500" max="900" value="710" />
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button id="centerButton" type="button" class="secondary-button">中央に戻す</button>
+        <button id="downloadButton" type="button" class="primary-button">PNG形式でダウンロード</button>
+      </div>
+      <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="preview-panel" aria-labelledby="preview-title">
+      <div class="preview-heading">
+        <div>
+          <p class="eyebrow">Live Preview</p>
+          <h2 id="preview-title">プレビュー</h2>
+        </div>
+        <span></span>
+      </div>
+      <div class="canvas-frame">
+        <canvas id="previewCanvas" width="1536" height="2048" aria-label="フキダシ画像のプレビュー"></canvas>
+      </div>
+      <p class="hint"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
